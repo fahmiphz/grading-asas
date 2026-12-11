@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Penilaian Tugas Akhir Landing Page</title>
+<title>ASAS RPL 2026 · Sistem Penilaian</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -213,7 +213,7 @@ input[type=password],input[type=text],textarea,select{border-color:#cbd5e1;borde
 <body class="on-hero">
 
 <div class="top">
-  <div class="brand" id="brand" style="cursor:pointer">Penilaian Tugas Akhir</div>
+  <div class="brand" id="brand" style="cursor:pointer">ASAS RPL 2026</div>
   <div class="who hidden" id="who"><span id="whoText"></span><button class="btn-ghost" id="logout">Keluar</button></div>
 </div>
 
@@ -226,7 +226,7 @@ input[type=password],input[type=text],textarea,select{border-color:#cbd5e1;borde
         <video autoplay loop muted playsinline preload="auto" onplaying="this.classList.add('ready')" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260505_101331_74f9b798-3f00-4e86-8a01-377aa16ffeaa.mp4"></video>
       </div>
       <div class="hero-content">
-        <h1>Penilaian Tugas Akhir<br />Landing Page</h1>
+        <h1>Asesmen Sumatif<br />Akhir Semester RPL</h1>
         <p>Sistem Penilaian ASAS Tahun 2026</p>
         <button class="cta" id="btnStart" type="button">Mulai menilai</button>
       </div>
@@ -243,8 +243,8 @@ input[type=password],input[type=text],textarea,select{border-color:#cbd5e1;borde
     </div>
     <div class="marquee" id="komp" role="list" aria-label="Komponen penilaian"><div class="mtrack" id="mtrack"></div></div>
     <div class="pen" id="pen">
-      <span><b>Guru 1</b> · Mochamad Fahmi Pahrezi, S.Pd</span>
-      <span><b>Guru 2</b> · Ridwan Ahmad Fauzan, S.Kom</span>
+      <span>Mochamad Fahmi Pahrezi, S.Pd</span>
+      <span>Ridwan Ahmad Fauzan, S.Kom</span>
     </div>
   </div>
 </section>
@@ -256,8 +256,8 @@ input[type=password],input[type=text],textarea,select{border-color:#cbd5e1;borde
     <h1>Selamat datang</h1>
     <p class="sub">Pilih nama Bapak, lalu masukkan PIN.</p>
     <div class="roles" id="roles">
-      <button class="role" data-role="A" type="button"><span class="avatar" aria-hidden="true">MF</span><span><b>Mochamad Fahmi Pahrezi, S.Pd</b><small>Guru 1</small><span>Menilai produk landing page (30%) dan presentasi (20%)</span></span></button>
-      <button class="role" data-role="B" type="button"><span class="avatar" aria-hidden="true">RA</span><span><b>Ridwan Ahmad Fauzan, S.Kom</b><small>Guru 2</small><span>Menilai bedah kode (50%)</span></span></button>
+      <button class="role" data-role="A" type="button"><span class="avatar" aria-hidden="true">MF</span><span><b>Mochamad Fahmi Pahrezi, S.Pd</b><span>Menilai produk landing page (30%) dan presentasi (20%)</span></span></button>
+      <button class="role" data-role="B" type="button"><span class="avatar" aria-hidden="true">RA</span><span><b>Ridwan Ahmad Fauzan, S.Kom</b><span>Menilai bedah kode (50%)</span></span></button>
     </div>
     <label class="f" for="pin">PIN</label>
     <div class="pinrow"><input type="password" id="pin" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN"><button type="button" id="showPin">Lihat</button></div>
@@ -593,8 +593,8 @@ function barisRekap() {
     let status = 'Lengkap';
     if (total === null) {
       const kurang = [];
-      if (pr === null || ps === null) kurang.push('Guru 1');
-      if (bd === null) kurang.push('Guru 2');
+      if (pr === null || ps === null) kurang.push(GURU.A.sapa);
+      if (bd === null) kurang.push(GURU.B.sapa);
       status = 'Menunggu ' + kurang.join(' dan ');
     }
     return {no:i + 1, nama, pr, ps, bd, total, pred:total === null ? '' : predikat(total), status};
